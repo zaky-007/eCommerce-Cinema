@@ -1,0 +1,47 @@
+﻿@using eTickes.Models
+@model IEnumerable<Cinema>
+@{
+    ViewData["Title"] = "Cinemas";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/stylesheet.css" asp-append-version="true" />
+</head>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <table class="table table-striped text-center">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">@Html.DisplayNameFor(model => model.Logo)</th>
+                    <th style="width: 15%;">@Html.DisplayNameFor(model => model.Name)</th>
+                    <th style="width: 30%;">@Html.DisplayNameFor(model => model.Description)</th>
+                    <th style="width: 25%;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="align-middle">
+                            <img class="rounded-circle" src="@item.Logo" alt="@item.Name" style="width: 100px; height: 100px; object-fit: cover;" />
+                        </td>
+                        <td class="align-middle">
+                            @Html.DisplayFor(modelItem => item.Name)
+                        </td>
+                        <td class="align-middle text-truncate bio-column" style="max-width: 300px;">
+                            @Html.DisplayFor(modelItem => item.Description)
+                        </td>
+                        <td class="align-middle">
+                            <div class="d-flex justify-content-center gap-2">
+                                <a class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil-square"></i> </a>
+                                <a class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

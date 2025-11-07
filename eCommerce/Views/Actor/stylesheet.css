@@ -1,0 +1,22 @@
+﻿table {
+    width: 100%;
+    table-layout: fixed; /* Force equal column widths */
+}
+
+th, td {
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Add "..." if text overflows */
+}
+
+.bio-column {
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.d-flex {
+    display: flex;
+    flex-wrap: nowrap; /* Prevent buttons from stacking */
+}

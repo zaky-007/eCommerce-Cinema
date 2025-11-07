@@ -1,0 +1,286 @@
+﻿@model IEnumerable<eTickes.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies Catalog";
+}
+
+<style>
+    :root {
+        --primary: #4361ee;
+        --primary-dark: #3a0ca3;
+        --secondary: #4895ef;
+        --accent: #4cc9f0;
+        --dark: #2b2d42;
+        --light: #f8f9fa;
+        --success: #38b000;
+        --info: #560bad;
+        --border-radius: 10px;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8fafc;
+        color: var(--dark);
+    }
+
+    .page-header {
+        text-align: center;
+        margin: 2rem 0 3rem;
+        position: relative;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: var(--primary-dark);
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+    }
+
+        .page-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+    .movies-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 2rem;
+        padding: 0 1rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .movie-card {
+        max-width: 540px;
+        border: none;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        background: white;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        padding: 1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: none;
+    }
+
+    .movie-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: white;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .edit-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+    }
+
+        .edit-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(15deg);
+        }
+
+    .card-body {
+        padding: 1.5rem;
+        display: flex;
+        gap: 1.25rem;
+        flex: 1;
+    }
+
+    .movie-poster {
+        width: 140px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+    }
+
+    .movie-info {
+        flex: 1;
+    }
+
+    .info-item {
+        margin-bottom: 0.75rem;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--primary-dark);
+        display: block;
+        font-size: 0.85rem;
+    }
+
+    .info-value {
+        color: var(--dark);
+        font-size: 0.95rem;
+    }
+
+    .actors-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .actor-badge {
+        background: var(--secondary);
+        color: white;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .card-footer {
+        padding: 1rem 1.25rem;
+        background: #f9fafb;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .action-btn {
+        border: none;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: var(--transition);
+    }
+
+    .details-btn {
+        background: var(--info);
+        color: white;
+    }
+
+        .details-btn:hover {
+            background: #3a0ca3;
+            transform: translateY(-2px);
+        }
+
+    .price-btn {
+        background: var(--success);
+        color: white;
+    }
+
+        .price-btn:hover {
+            background: #2b9348;
+            transform: translateY(-2px);
+        }
+
+    @@media (max-width: 768px) {
+        .card-body {
+            flex-direction: column;
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+        }
+    }
+</style>
+<link rel="stylesheet" href="~/css/stylesheet.css" asp-append-version="true" />
+
+<div class="page-header">
+    <h1 class="page-title">Movies Catalog</h1>
+</div>
+
+<div class="movies-container">
+    @foreach (var movie in Model)
+    {
+        <div class="movie-card">
+            <div class="card-header">
+                <h3 class="movie-title">@movie.Name</h3>
+                <button class="edit-btn">
+                    <i class="bi bi-pencil-square"></i>
+                </button>
+            </div>
+
+            <div class="card-body">
+                <img src="@movie.Logo" class="movie-poster" alt="@movie.Name Poster">
+
+                <div class="movie-info">
+                    <div class="info-item">
+                        <span class="info-label">Producer</span>
+                        <span class="info-value">@movie.producer.Name</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Cinema</span>
+                        <span class="info-value">@movie.cinema.Name</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Actors</span>
+                        <div class="actors-list">
+                            @foreach (var actorMovie in movie.actor_Movies)
+                            {
+                                <span class="actor-badge">@actorMovie.actor.Name</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Screening Period</span>
+                        <span class="info-value">
+                            @movie.StartDate.ToString("MMM dd, yyyy") - @movie.EndDate.ToString("MMM dd, yyyy")
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button class="action-btn details-btn">
+                    <i  class="bi bi-eye"></i>
+                </button>
+                <button class="action-btn price-btn">
+                    <i class="bi bi-cart"></i> $@movie.Price.ToString("0.00") Add to Cart
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+}
